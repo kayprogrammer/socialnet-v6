@@ -90,7 +90,7 @@ type Reaction struct {
 	UserID    uuid.UUID              `json:"-" gorm:"not null;index:,unique,composite:user_id_post_id;index:,unique,composite:user_id_comment_id;index:,unique,composite:user_id_reply_id"`
 	UserObj   User                   `json:"-" gorm:"foreignKey:UserID;constraint:OnDelete:CASCADE;<-:false"`
 	User      UserDataSchema         `gorm:"-" json:"user"`
-	Rtype     choices.ReactionChoice `gorm:"varchar(50)" json:"rtype" example:"LIKE"`
+	Rtype     choices.ReactionChoice `gorm:"type:varchar(50)" json:"rtype" example:"LIKE"`
 	PostID    *uuid.UUID              `json:"-" gorm:"null;index:,unique,composite:user_id_post_id"`
 	Post      *Post                   `json:"-" gorm:"foreignKey:PostID;constraint:OnDelete:CASCADE;<-:false"`
 	CommentID *uuid.UUID              `json:"-" gorm:"null;index:,unique,composite:user_id_comment_id"`

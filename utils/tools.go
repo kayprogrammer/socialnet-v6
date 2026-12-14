@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/pborman/uuid"
+	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -59,10 +59,12 @@ func intPow(base, exponent int) int {
 }
 
 // PASSWORD HASHING
-func HashPassword(password string) string {
-	bytes, err := bcrypt.GenerateFromPassword([]byte(password), 8)
-	log.Println(err)
-	return string(bytes)
+func HashPassword(password string) (string, error) {
+	bytes, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	if err != nil {
+		return "", err
+	}
+	return string(bytes), nil
 }
 
 func CheckPasswordHash(password, hash string) bool {
@@ -71,10 +73,10 @@ func CheckPasswordHash(password, hash string) bool {
 }
 
 // UUID PARSER
-func ParseUUID(input string) (*uuid.UUID, *ErrorResponse) {
+func ParseUUID(input string) (*uuid.UUID, *responses.ErrorResponse) {
 	uuidVal := uuid.Parse(input)
 	if uuidVal == nil {
-		errData := RequestErr(ERR_INVALID_VALUE, "Invalid UUID")
+		errData := responses.RequestErr(responses.ERR_INVALID_VALUE, "Invalid UUID")
 		return nil, &errData
 	}
 	return &uuidVal, nil
