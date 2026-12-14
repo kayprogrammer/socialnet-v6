@@ -15,7 +15,9 @@ func (ep Endpoint) GetSiteDetails(c *fiber.Ctx) error {
 	db := ep.DB
 	var sitedetail models.SiteDetail
 
-	db.FirstOrCreate(&sitedetail, sitedetail)
+	if err := db.FirstOrCreate(&sitedetail, sitedetail).Error; err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": "Failed to fetch site details"})
+	}
 	responseSiteDetail := schemas.SiteDetailResponseSchema{
 		ResponseSchema: SuccessResponse("Site Details Fetched!"),
 		Data:           sitedetail,
